@@ -10,6 +10,7 @@
     --color-bg: rgba(248, 246, 242, 1);
     --color-text: rgb(4, 40, 65);
     --color-link: rgb(4, 40, 65);
+    --color-border: rgb(35, 80, 125);
     --size1: 20px;
     --size2: 17px;
     --size3: 14px;
@@ -107,6 +108,7 @@
     --color-bg: rgb(45, 30, 60);
     --color-text: rgba(220, 210, 180, 0.85);
     --color-link: rgba(243, 221, 154, 0.85);
+    --color-border: rgba(235, 220, 160, 0.95);
     
     /* Variables couleurs mode nuit */
     --dark-bg-main: rgb(45, 30, 60);
@@ -249,6 +251,7 @@
     --color-bg: rgb(240, 218, 212);
     --color-text: rgba(120, 40, 50, 0.9);
     --color-link: rgba(150, 50, 65, 0.9);
+    --color-border: rgba(210, 55, 75, 1);
     
     /* Variables couleurs mode mid */
     --mid-bg-main: rgb(240, 218, 212);
@@ -1656,3 +1659,86 @@ body.dark-mode .en-construction {
     text-align: center;
   }
 }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border);
+}
+
+th, td {
+  padding: 30px;
+  text-align: center;
+}
+
+th {
+  border: 3px solid var(--color-border);
+  padding: 50px;
+}
+
+td {
+  padding: 30px;
+  border: 1px solid var(--color-border);
+}
+
+details summary {
+  font-size: 26px;
+  padding: 5px;
+  color: var(--color-border);
+  font-variant: small-caps;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+}
+
+.textes-videos details[open] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.textes-videos details[open] summary {
+  flex: 0 0 auto;
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+}
+
+.textes-videos {
+  width: 100%;
+}
+
+.textes-videos details[open] {
+  width: 100%;
+}
+
+.textes-videos details[open] table {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 24px 0;
+}
+
+.textes-videos iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.textes-videos th {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.textes-videos summary::marker {
+  content: "+ ";
+  font-size: 1.5em;
+}
+
+
+.textes-videos details[open] summary::marker {
+  content: "- ";
+}
+
